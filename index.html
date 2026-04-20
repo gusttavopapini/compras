@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quicklist - Compras da semana</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <!-- Quicklist Logo (Custom SVG) -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 6H20M4 12H20M4 18H20" stroke="#CA3884" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="5" cy="6" r="2" fill="#CA3884"/>
+        <circle cx="5" cy="12" r="2" fill="#CA3884"/>
+        <circle cx="5" cy="18" r="2" fill="#CA3884"/>
+      </svg>
+      <strong>quicklist</strong>
+    </div>
+  </header>
+
+  <main>
+    <a href="#" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Voltar
+    </a>
+    
+    <h1>Compras da semana</h1>
+
+    <form id="add-form" class="add-container">
+      <input type="text" id="item-input" placeholder="Adicione um novo item" autocomplete="off">
+      <button type="submit" id="add-btn">Adicionar item</button>
+    </form>
+
+    <ul id="shopping-list">
+      <!-- Pre-populated items -->
+      <li>
+        <label class="checkbox-container">
+          <input type="checkbox">
+          <span class="checkmark"></span>
+          <span class="item-text">Pão de forma</span>
+        </label>
+        <button class="delete-btn" aria-label="Remover item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </li>
+      <li>
+        <label class="checkbox-container">
+          <input type="checkbox">
+          <span class="checkmark"></span>
+          <span class="item-text">Café preto</span>
+        </label>
+        <button class="delete-btn" aria-label="Remover item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </li>
+      <li>
+        <label class="checkbox-container">
+          <input type="checkbox">
+          <span class="checkmark"></span>
+          <span class="item-text">Suco de laranja</span>
+        </label>
+        <button class="delete-btn" aria-label="Remover item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </li>
+      <li>
+        <label class="checkbox-container">
+          <input type="checkbox">
+          <span class="checkmark"></span>
+          <span class="item-text">Bolacha</span>
+        </label>
+        <button class="delete-btn" aria-label="Remover item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="toast hidden">
+      <div class="toast-content">
+        <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="white"/>
+          <path d="M12 8V12" stroke="#C93847" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 16H12.01" stroke="#C93847" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>O item foi removido da lista</span>
+      </div>
+      <button class="close-toast" id="close-toast-btn" aria-label="Fechar notificação">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
